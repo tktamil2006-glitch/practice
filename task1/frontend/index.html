@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f2">
+    <title>Grocery Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                <h1>Grocery products</h1>
+                <p class="subtitle">Add, update, and keep track of your store inventory.</p>
+            </div>
+            <div class="header-mark" aria-hidden="true">GP</div>
+        </header>
+
+        <p id="statusMessage" class="notice" role="status" aria-live="polite"></p>
+
+        <section class="panel" aria-labelledby="formTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PRODUCT DETAILS</p>
+                    <h2 id="formTitle">Add a product</h2>
+                </div>
+                <span class="required-note">* Required</span>
+            </div>
+
+            <form id="productForm">
+                <input type="hidden" id="groceryId">
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Product name *</span>
+                        <input id="productName" name="productName" type="text" maxlength="120" placeholder="e.g. Whole milk" required>
+                    </label>
+                    <label class="field">
+                        <span>Brand *</span>
+                        <input id="brand" name="brand" type="text" maxlength="80" placeholder="e.g. Meadow Fresh" required>
+                    </label>
+                    <label class="field">
+                        <span>Category *</span>
+                        <input id="category" name="category" type="text" maxlength="80" placeholder="e.g. Dairy" required>
+                    </label>
+                    <label class="field">
+                        <span>Unit</span>
+                        <input id="unit" name="unit" type="text" maxlength="40" placeholder="e.g. 1 litre">
+                    </label>
+                    <label class="field">
+                        <span>Price *</span>
+                        <input id="price" name="price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                    </label>
+                    <label class="field">
+                        <span>Stock quantity *</span>
+                        <input id="stockQuantity" name="stockQuantity" type="number" min="0" step="1" placeholder="0" required>
+                    </label>
+                    <label class="field">
+                        <span>Expiry date</span>
+                        <input id="expiryDate" name="expiryDate" type="date">
+                    </label>
+                    <label class="field">
+                        <span>Availability</span>
+                        <select id="availabilityStatus" name="availabilityStatus">
+                            <option value="true">Available</option>
+                            <option value="false">Unavailable</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" id="saveButton" type="submit">Save product</button>
+                    <button class="button button-secondary" id="cancelEditButton" type="button" hidden>Cancel edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel inventory-panel" aria-labelledby="inventoryTitle">
+            <div class="section-heading inventory-heading">
+                <div>
+                    <p class="eyebrow">YOUR CATALOG</p>
+                    <h2 id="inventoryTitle">Inventory</h2>
+                </div>
+                <button class="button button-secondary" id="refreshButton" type="button">Refresh list</button>
+            </div>
+
+            <form class="filter-bar" id="filterForm">
+                <label class="field filter-type">
+                    <span>Filter by</span>
+                    <select id="filterType">
+                        <option value="all">All products</option>
+                        <option value="category">Category</option>
+                        <option value="brand">Brand</option>
+                        <option value="price">Price above</option>
+                        <option value="stock">Stock above</option>
+                    </select>
+                </label>
+                <label class="field filter-value" id="filterValueField">
+                    <span id="filterValueLabel">Search value</span>
+                    <input id="filterValue" type="search" placeholder="Choose a filter type" disabled>
+                </label>
+                <button class="button button-primary filter-button" type="submit">Apply filter</button>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Product</th>
+                            <th scope="col">Brand</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Unit</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Expiry</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr><td class="table-message" colspan="10">Loading products...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>Product records are saved by the API to your configured database.</footer>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+</html>
