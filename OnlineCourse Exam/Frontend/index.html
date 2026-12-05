@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Review CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Course Review Management</h1>
+
+<div class="form-container">
+
+    <input type="hidden" id="reviewId">
+
+    <input type="text" id="studentName" placeholder="Student Name">
+
+    <input type="text" id="courseName" placeholder="Course Name">
+
+    <input type="text" id="instructorName" placeholder="Instructor Name">
+
+    <input type="number" id="rating" placeholder="Rating">
+
+    <input type="text" id="reviewTitle" placeholder="Review Title">
+
+    <textarea id="reviewDescription" placeholder="Review Description"></textarea>
+
+    <input type="date" id="reviewDate">
+
+    <select id="recommendationStatus">
+        <option value="true">Recommended</option>
+        <option value="false">Not Recommended</option>
+    </select>
+
+    <button onclick="addCourse()">Save</button>
+    <button onclick="updateCourse()">Update</button>
+
+</div>
+
+<hr>
+
+<button onclick="getCourses()">Load Reviews</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Instructor</th>
+            <th>Rating</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Recommended</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="tableBody">
+
+    </tbody>
+
+</table>
+
+<script src="script.js"></script>
+
+</body>
+</html>
